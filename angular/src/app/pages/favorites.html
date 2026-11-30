@@ -1,0 +1,27 @@
+<div class="mb-6 flex items-end justify-between gap-4">
+  <div>
+    <p class="text-[11px] tracking-[0.22em] text-[#e7c27a] uppercase">Sua lista</p>
+    <h1 class="mt-2 font-display text-4xl text-[#f6f1e7]">Favoritos</h1>
+  </div>
+  @if (favorites.count() > 0) {
+    <p class="text-sm text-[#9b968c]">{{ titleCount(favorites.count()) }}</p>
+  }
+</div>
+
+@if (favorites.items().length === 0) {
+  <div class="rounded-3xl border border-dashed border-white/15 px-6 py-16 text-center">
+    <p class="font-display text-3xl text-[#f6f1e7]">Sua lista está vazia</p>
+    <p class="mt-2 text-sm text-[#9b968c]">Salve filmes e séries para assistir depois.</p>
+    <a
+      routerLink="/"
+      class="mt-5 inline-flex rounded-full bg-[#e7c27a] px-5 py-2.5 text-sm font-semibold text-[#1a1408]"
+      >Explorar o catálogo</a
+    >
+  </div>
+} @else {
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-6">
+    @for (item of favorites.items(); track item.mediaType + '-' + item.id) {
+      <app-media-card [item]="item" />
+    }
+  </div>
+}
