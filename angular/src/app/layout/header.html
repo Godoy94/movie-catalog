@@ -1,0 +1,63 @@
+<header class="sticky top-0 z-40 border-b border-white/10 bg-[#09080c]/80 backdrop-blur-xl">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:gap-6 md:px-6">
+    <div class="flex items-center justify-between gap-4">
+      <a routerLink="/" class="flex items-center gap-2 font-display text-2xl italic tracking-tight text-[#f6f1e7]">
+        <svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true">
+          <rect x="4" y="6" width="24" height="20" rx="3" fill="none" stroke="#e7c27a" stroke-width="1.6" />
+          <path d="M4 12.5h24M4 19.5h24" stroke="#e7c27a" stroke-width="1.4" />
+          <path d="M11 6v20M21 6v20" stroke="#e7c27a" stroke-width="1.2" opacity="0.7" />
+        </svg>
+        Cartaz
+      </a>
+      <nav class="flex items-center gap-1 text-sm" aria-label="Principal">
+        <a
+          routerLink="/"
+          routerLinkActive=""
+          #inicio="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [class]="linkClass(inicio.isActive)"
+          >Início</a
+        >
+        <a
+          routerLink="/favoritos"
+          routerLinkActive=""
+          #favoritos="routerLinkActive"
+          [class]="linkClass(favoritos.isActive) + ' inline-flex items-center gap-1.5'"
+        >
+          Favoritos
+          @if (favorites.count() > 0) {
+            <span class="rounded-full bg-[#e7c27a] px-1.5 text-[10px] font-semibold text-[#1a1408]">{{ favorites.count() }}</span>
+          }
+        </a>
+      </nav>
+    </div>
+    <form class="relative w-full md:ml-auto md:max-w-sm" role="search" (submit)="onSubmit($event)">
+      <label class="sr-only" for="busca">Buscar filmes e séries</label>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#9b968c]" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M16 16l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <input
+        id="busca"
+        type="search"
+        [value]="draft()"
+        placeholder="Buscar filmes e séries"
+        autocomplete="off"
+        class="w-full rounded-full border border-white/10 bg-white/5 py-2.5 pr-10 pl-11 text-sm text-[#f6f1e7] outline-none placeholder:text-[#9b968c] focus:border-[#e7c27a]/70"
+        (input)="onInput($event)"
+        (focus)="onFocus()"
+        (blur)="onBlur()"
+      />
+      @if (draft()) {
+        <button
+          type="button"
+          class="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-[#9b968c] hover:text-white"
+          aria-label="Limpar busca"
+          (click)="clear()"
+        >
+          ✕
+        </button>
+      }
+    </form>
+  </div>
+</header>

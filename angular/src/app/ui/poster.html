@@ -1,0 +1,9 @@
+<div class="absolute inset-0" [style.background]="background()">
+  @if (src() && !failed()) {
+    <img [src]="src()" [alt]="alt()" class="h-full w-full object-cover" (error)="failed.set(true)" />
+  } @else if (mark()) {
+    <div class="flex h-full items-center justify-center">
+      <span class="font-display text-6xl text-white/30">{{ initial() }}</span>
+    </div>
+  }
+</div>
