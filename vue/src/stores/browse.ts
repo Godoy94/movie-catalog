@@ -18,9 +18,11 @@ export const useBrowseStore = defineStore('browse', () => {
   const canLoadMore = computed(() => page.value < totalPages.value && !loading.value && !loadingMore.value);
   let request = 0;
   let activeKey = '';
+  let retryReset = true;
 
   async function load(reset: boolean): Promise<void> {
     const token = ++request;
+    retryReset = reset;
     if (reset) loading.value = true;
     else loadingMore.value = true;
     error.value = null;
@@ -58,7 +60,7 @@ export const useBrowseStore = defineStore('browse', () => {
   }
 
   function retry(): Promise<void> {
-    return load(items.value.length === 0);
+    return load(retryReset);
   }
 
   function loadMore(): Promise<void> {

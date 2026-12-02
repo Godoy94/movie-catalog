@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { fireEvent, render, screen } from '@testing-library/vue';
 import { createPinia } from 'pinia';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
@@ -25,13 +25,17 @@ describe('MediaCard', () => {
 
   it('mostra título, nota e alterna o favorito', async () => {
     const router = createRouter({ history: createMemoryHistory(), routes });
-    const wrapper = mount(MediaCard, {
+    render(MediaCard, {
       props: { item },
       global: { plugins: [createPinia(), router] },
     });
-    expect(wrapper.text()).toContain('Cidade de Deus');
-    expect(wrapper.text()).toContain('8,6');
-    await wrapper.get('button').trigger('click');
-    expect(wrapper.get('button').attributes('aria-label')).toBe('Remover dos favoritos');
+    expect(screen.getByText('Cidade de Deus')).toBeTruthy();
+    expect(screen.getByText('★ 8,6')).toBeTruthy();
+    expect(screen.getByText('2002 · Filme')).toBeTruthy();
+    const button = screen.getByRole('button', { name: 'Adicionar aos favoritos' });
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    await fireEvent.click(button);
+    expect(screen.getByRole('button', { name: 'Remover dos favoritos' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('link', { name: 'Ver detalhes de Cidade de Deus' }).getAttribute('href')).toBe('/titulo/movie/1001');
   });
 });
