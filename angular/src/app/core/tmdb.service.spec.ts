@@ -1,14 +1,20 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { environment } from '../../environments/environment';
 import { TmdbService } from './tmdb.service';
 
 describe('TmdbService', () => {
   beforeEach(() => {
+    environment.tmdbApiKey = '';
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), provideHttpClient(), TmdbService],
     });
+  });
+
+  afterEach(() => {
+    environment.tmdbApiKey = '';
   });
 
   it('usa o catálogo local quando não há chave', async () => {

@@ -36,6 +36,7 @@ export class Home {
   protected readonly totalPages = signal(1);
   protected readonly totalResults = signal(0);
   private request = 0;
+  private retryFromStart = true;
 
   protected readonly hero = computed(() => this.items()[0] ?? null);
   protected readonly canLoadMore = computed(() => this.page() < this.totalPages() && !this.loading() && !this.loadingMore());
@@ -58,7 +59,7 @@ export class Home {
   }
 
   protected retry(): void {
-    void this.load(this.items().length === 0, this.browse.query(), this.browse.mediaType(), this.browse.genreId());
+    void this.load(this.retryFromStart, this.browse.query(), this.browse.mediaType(), this.browse.genreId());
   }
 
   protected loadMore(): void {
@@ -71,6 +72,7 @@ export class Home {
 
   private async load(reset: boolean, query: string, mediaType: MediaFilter, genreId: number | null): Promise<void> {
     const token = ++this.request;
+    this.retryFromStart = reset;
     if (reset) this.loading.set(true);
     else this.loadingMore.set(true);
     this.error.set(null);
