@@ -80,14 +80,27 @@ cd vue && npm install && npm run dev
 
 [http://127.0.0.1:5174](http://127.0.0.1:5174)
 
-O `.env` da raiz vale para os três: o Vite está com `envDir` apontando para o pai, e o script do Angular lê esse arquivo. Testes e build:
+O `.env` da raiz vale para os três: o Vite está com `envDir` apontando para o pai, e o script do Angular lê esse arquivo. O build, dentro da pasta do app:
 
 ```bash
-npm test
 npm run build
 ```
 
-Rode os dois dentro da pasta do app.
+## Testes
+
+Dá para rodar a suíte sem chave da TMDB. Sem a chave, entra o catálogo local. Os testes que simulam a API usam uma chave falsa e interceptam o `fetch` ou o `HttpClient`, então nada sai para a rede.
+
+Na pasta de cada versão:
+
+```bash
+npm test
+```
+
+O Angular usa o Vitest pelo `ng test`, já sem ficar em watch. React e Vue usam Vitest com Testing Library. No React também tem lint, `npm run lint`. Vue e Angular não têm script de lint.
+
+O GitHub Actions repete esse caminho nas três pastas: instala, roda o lint quando o `package.json` tem o script, executa os testes e faz o build. O workflow está em `.github/workflows/ci.yml`.
+
+Se quiser ver o teste reexecutar enquanto mexe no código, use `npx ng test` no Angular ou `npx vitest` no React e no Vue.
 
 ## Angular, React e Vue
 
@@ -96,4 +109,4 @@ Rode os dois dentro da pasta do app.
 | Dados | `HttpClient` no `TmdbService`. A tela guarda itens, página, loading e erro em Signals. Sem chave, o serviço usa o catálogo local. | TanStack Query. `useInfiniteQuery` pagina a home e `useQuery` abre a ficha, com cache e deduplicação. | Pinia. `useBrowseStore` chama `fetch`, guarda a página e o erro. A ficha fica no componente. |
 | Rotas | `provideRouter`, componentes standalone. Busca, tipo e gênero vão na query string. | React Router. `useSearchParams` na home, `NavLink` no cabeçalho, rota `/titulo/:tipo/:id`. | Vue Router. A query string é a fonte da busca e dos filtros; `RouterLink` marca a rota ativa. |
 | Estado | Signals na interface. `FavoritesService` lê e grava `localStorage`. | Estado de servidor no Query Client. Favoritos com `useSyncExternalStore` em volta do `localStorage`. | Pinia para o catálogo e para os favoritos. A lista usa a mesma chave `cartaz.favorites`. |
-| Testes | Vitest pelo `ng test` e TestBed. Cobre filtro, trailer, debounce, serviço HTTP no modo local e o card. | Vitest e Testing Library. Cobre o catálogo, o `localStorage` e a home com o Query Client. | Vitest e Vue Test Utils, com Pinia e router em memória. |
+| Testes | Vitest pelo `ng test` e TestBed. Cobre busca, filtros, ficha, favoritos, lista vazia, erro de rede e o `HttpClient` com a TMDB simulada. | Vitest e Testing Library. Cobre o catálogo, a busca, a ficha, os favoritos e a falha da API, sem chave de verdade. | Vitest e Testing Library, com Pinia. Cobre a home, a ficha, a lista vazia e a loja de busca, inclusive resposta atrasada. |
